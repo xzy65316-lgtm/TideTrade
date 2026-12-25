@@ -1,0 +1,42 @@
+{
+  "name": "dsh-plugin-huilu",
+  "version": "0.1.0",
+  "description": "潮汐商会 · 经营跨境公司七天，复盘汇率风险，根据错题安排一小时复习。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek",
+    "harness",
+    "education"
+  ],
+  "files": [
+    "lib",
+    "pages",
+    "cordis.patch.yml",
+    "README.md",
+    "THIRD_PARTY.md",
+    "licenses"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test tests/smoke.mjs"
+  }
+}
